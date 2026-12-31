@@ -158,7 +158,7 @@ figcaption{margin-top:16px;font-size:20px;line-height:1.35;white-space:nowrap}
 #rally .get1{margin-top:28px}
 /* 섬마을 예고 */
 #isle{position:relative;overflow:hidden;background:#a9dcd8}
-#isle .pic{overflow:hidden}#isle img{display:block;width:100%;height:clamp(560px,min(62vw,calc(100svh - 62px)),1000px);object-fit:cover;object-position:100% 60%;transform-origin:68% 62%;transition:transform 5s ease-out}
+#isle .pic{overflow:hidden}#isle img{display:block;width:100%;height:clamp(560px,min(62vw,calc(100svh - 62px)),1000px);object-fit:cover;object-position:100% 34%;transform-origin:68% 62%;transition:transform 5s ease-out}
 #isle.in img{transform:scale(1.06)}
 #isle .tx{position:absolute;left:max(var(--g),calc((100vw - 1240px)/2));top:clamp(56px,7vw,112px)}
 #isle h2{font-size:clamp(25px,min(7.9vw,15px + 2.6vw),54px)}#isle p{margin-top:16px}
@@ -225,16 +225,18 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .grow,.lab{margin-left:auto;margin-right:auto;width:100%}
  footer .nm{width:100%}
 }
-@media(min-width:821px) and (max-width:1200px){#top .t{padding-top:62px}#top h1{font-size:min(14vw,19svh)}}
+@media(min-width:821px) and (max-width:1200px){#top{max-height:74vw}#top .two{bottom:20px}#top .t{padding-top:62px}#top h1{font-size:min(14vw,19svh)}}
 @media(min-width:560px) and (max-width:820px){#top{min-height:0;height:74vw}#top picture img{object-position:64% 92%}#top .t{padding-top:58px}#top h1{font-size:15vw}#top .two{bottom:12px}#top .two a{min-width:170px}#top .two .soon{left:84%;min-width:0}}
 @media(max-width:559px){
- #top{min-height:540px;max-height:940px}
- #top picture img{top:auto;bottom:0;height:auto;aspect-ratio:2/3;width:112%;max-width:none;left:-7%;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
- #top .t{padding-top:clamp(66px,13svh,124px)}
- #top h1{font-size:clamp(84px,27vw,190px)}
+ #meet .art{height:64%}
+ /* --iw = 그림 폭. 사파리 메뉴로 화면이 낮아져도 소개 줄과 안 겹치게 이름표까지 여기에 맞춤 */
+ #top{--iw:clamp(102vw,52svh,114vw);min-height:calc(112vw + 176px);max-height:940px}
+ #top picture img{top:auto;bottom:0;height:auto;aspect-ratio:2/3;width:var(--iw);max-width:none;left:calc(50% - var(--iw)*.5);-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
+ #top .t{padding-top:clamp(62px,calc(26svh - 110px),124px)}
+ #top h1{font-size:clamp(76px,min(27vw,16svh),190px)}
  #top .two{display:flex;gap:10px;padding:0 var(--g);bottom:20px}
  #top .two a,#top .two a:active{position:static;transform:none;flex:1;min-width:0;padding:8px 6px 10px;font-size:17px}
- #top .two .soon,#top .two .soon:active{position:absolute;flex:none;left:21.5vw;bottom:calc(94vw - 20px);padding:6px 12px 8px;font-size:15px;min-height:0;transform:translateX(-50%) rotate(-3deg)}
+ #top .two .soon,#top .two .soon:active{position:absolute;flex:none;left:calc(50% - var(--iw)*.254);bottom:calc(var(--iw)*.845 - 20px);padding:6px 12px 8px;font-size:15px;min-height:0;transform:translateX(-50%) rotate(-3deg)}
  #top .two .soon:after{content:"";position:absolute;inset:-8px}
  .wide br{display:inline}
 }
@@ -383,7 +385,7 @@ $('#name').value=name;setName(name);
 $('#name').oninput=e=>setName(e.target.value);
 
 /* 만남 */
-$('#open').onclick=()=>{document.body.classList.add('dry');$('#t1').innerHTML=ph('우리 집에||같이 갈래?');$('#t2').innerHTML=ph('고양이가 고개를 들고 웃었어요.||이름을 지어 주세요.');$('#umb').alt='코랄색 우산 아래에서 웃는 아기 고양이';if(matchMedia('(pointer:fine)').matches)$('#name').select()};
+$('#open').onclick=()=>{document.body.classList.add('dry');$('#t1').innerHTML=ph(innerWidth<560?'우리 집에|같이 갈래?':'우리 집에||같이 갈래?');$('#t2').innerHTML=ph('고양이가 고개를 들고 웃었어요.||이름을 지어 주세요.');$('#umb').alt='코랄색 우산 아래에서 웃는 아기 고양이';if(matchMedia('(pointer:fine)').matches)$('#name').select()};
 $('#f').onsubmit=e=>{e.preventDefault();$('#name').blur();$('#home').scrollIntoView()};
 addEventListener('scroll',()=>$('#nav').classList.toggle('on',scrollY>30),{passive:true});
 const rc=$('#rain'),rx=rc.getContext('2d');let drops=[],rw,rh,meetOn=true;
